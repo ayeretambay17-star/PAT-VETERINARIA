@@ -1,0 +1,28 @@
+PATITAS VETERINARIA - MÓDULO DE COMPROBANTES
+
+Archivos incluidos:
+- index.html: página principal con el nuevo apartado Facturación.
+- styles.css: estilos del formulario y del comprobante imprimible.
+- app.js: lógica original del sistema, con un ajuste para el lector QR.
+- invoice.js: creación, cálculo, guardado local y vista/impresión de comprobantes.
+- logo-patitas.jpg: logo entregado para el encabezado y el inicio de sesión.
+- supabase-config.js: configuración existente del proyecto.
+
+Cómo usarlo:
+1. Hacé una copia de seguridad de los archivos actuales.
+2. Reemplazá/subí los archivos incluidos a la raíz del repositorio GitHub Pages.
+3. No cambies el nombre de los archivos.
+4. Abrí Patitas, iniciá sesión y entrá en Facturación.
+5. Elegí un cliente, agregá productos, guardá el comprobante y usá Imprimir / Guardar PDF.
+
+IMPORTANTE:
+Este módulo genera PRESUPUESTOS y COMPROBANTES INTERNOS NO FISCALES. No emite factura electrónica oficial, no genera CAE ni QR autorizado por ARCA. Para eso hace falta una integración de servidor con los servicios oficiales de ARCA y credenciales fiscales, que no deben guardarse en el navegador ni en GitHub.
+
+Los comprobantes se guardan en el almacenamiento local del navegador/dispositivo donde se crearon. No se sincronizan con Supabase ni aparecen automáticamente en otros dispositivos. No borres los datos del navegador si necesitás conservar ese historial.
+
+QR DE DEMOSTRACIÓN:
+- Al guardar un comprobante se crea un QR único con el detalle de ese comprobante.
+- Al escanearlo desde otro celular, abre la dirección pública de Patitas y muestra los datos incluidos en el QR.
+- El QR contiene los datos del comprobante en el propio enlace; no consulta el historial local ni sincroniza comprobantes.
+- La pantalla de lectura aclara que es una demostración y que no verifica autenticidad, pago ni validez fiscal.
+- Para generar el QR se carga QRCode.js desde una CDN, por lo que el dispositivo necesita conexión a Internet.
