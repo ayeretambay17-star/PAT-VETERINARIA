@@ -1,4 +1,4 @@
 window.PATITAS_SUPABASE_CONFIG = {
   url: "https://eegzvkthvnihrzdtywmm.supabase.co",
-  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtaWphZGZzbGZucnBwd2xmZHRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxODExMzcsImV4cCI6MjExMjc1NzEzN30.LZJyhvdg7jcFp_BtHld_tCNjP9xmcMx8Ds16h_JssbY"
+  anonKey: "sb_publishable_Sinj72Ksr1V-kB-ZmD7slQ_R9mvADJE"
 };
