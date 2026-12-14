@@ -57,6 +57,16 @@ if (isSupabaseConfigured()) {
       }
     }
   );
+
+  fetch(window.PATITAS_SUPABASE_CONFIG.url + "/rest/v1/", {
+    headers: { apikey: window.PATITAS_SUPABASE_CONFIG.anonKey }
+  }).then(response => {
+    if (response.status === 401) {
+      loginError.textContent = "La clave pública de Supabase no es válida o pertenece a otro proyecto. Revisá supabase-config.js.";
+    }
+  }).catch(() => {
+    loginError.textContent = "No se pudo contactar con Supabase. Revisá tu conexión e intentá nuevamente.";
+  });
 } else {
   loginError.textContent = window.supabase
     ? "Configurá la URL y la clave pública de Supabase en supabase-config.js."
@@ -76,6 +86,18 @@ function showPatitasLogin() {
 
 function friendlyError(error) {
   const message = error && error.message ? error.message : "Error inesperado.";
+  if (message === "Invalid API key") {
+    return "La clave pública de Supabase no es válida o pertenece a otro proyecto. Revisá supabase-config.js.";
+  }
+  if (message.includes("Invalid login credentials")) {
+    return "Correo electrónico o contraseña incorrectos.";
+  }
+  if (message.includes("Email not confirmed")) {
+    return "Confirmá el correo electrónico antes de iniciar sesión.";
+  }
+  if (message.includes("Failed to fetch") || message.includes("NetworkError")) {
+    return "No se pudo contactar con Supabase. Revisá tu conexión e intentá nuevamente.";
+  }
   if (message.includes("clientes_dni_key")) return "Ya existe un cliente con ese DNI.";
   if (message.includes("productos_codigo_key")) return "Ya existe un producto con ese código.";
   if (message.includes("mascotas_cliente_id_fkey") || message.includes("ventas_cliente_id_fkey")) {
