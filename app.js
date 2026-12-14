@@ -57,16 +57,6 @@ if (isSupabaseConfigured()) {
       }
     }
   );
-
-  fetch(window.PATITAS_SUPABASE_CONFIG.url + "/rest/v1/", {
-    headers: { apikey: window.PATITAS_SUPABASE_CONFIG.anonKey }
-  }).then(response => {
-    if (response.status === 401) {
-      loginError.textContent = "La clave pública de Supabase no es válida o pertenece a otro proyecto. Revisá supabase-config.js.";
-    }
-  }).catch(() => {
-    loginError.textContent = "No se pudo contactar con Supabase. Revisá tu conexión e intentá nuevamente.";
-  });
 } else {
   loginError.textContent = window.supabase
     ? "Configurá la URL y la clave pública de Supabase en supabase-config.js."
